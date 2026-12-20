@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a33a2312e51049abac4485566e398776" Name="Diagram1" ZoomLevel="54">
+        <EntityTypeShape EntityType="ChudoObuvModel.Categories" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Goods" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Order_position" Width="1.5" PointX="7.5" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Orders" Width="1.5" PointX="5.25" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Roles" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Sizes" Width="1.5" PointX="3" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Users" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Warehouse" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Goods_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Goods_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Warehouse_Goods" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Order_position_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Order_position_Warehouse" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Warehouse_Sizes" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
