@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ChudoObuv"
         mc:Ignorable="d"
-        Background="White" FontFamily="Calibri" MinHeight="500" MinWidth="800" WindowStartupLocation="CenterScreen" Icon="/Resources/logo.ico"
+        Background="White" FontFamily="Calibri" MinHeight="500" MinWidth="900" WindowStartupLocation="CenterScreen" Icon="/Resources/logo.ico"
         Title="Чудо Обувь - Каталог" Height="600" Width="1000">
     <Grid>
         <Grid.RowDefinitions>
@@ -22,11 +22,12 @@
             </Grid.ColumnDefinitions>
             <Image Grid.Column="0" Source="/Resources/logo.png" Height="48" Stretch="Uniform"/>
             <TextBlock Grid.Column="1" Text="Каталог Товаров" FontSize="24"  FontWeight="SemiBold" Foreground="#70B2AF"/>
-            <StackPanel Grid.Column="2" Orientation="Horizontal">
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="ViewOrderButton" Content="Просмотр заказа" Foreground="White" Background="#70B2AF"
-                        Margin="0,0,12,0" Visibility="Collapsed" Click="ViewOrderButton_Click"/>
-                <TextBlock x:Name="UserInfoTextBlock" Margin="0 0 20 0" VerticalAlignment="Center"/>
-                <Button x:Name="LogoutButton" Content="Выйти" Foreground="White" Click="LogoutButton_Click" Background="#70B2AF"/>
+                        Margin="0,0,12,0" Padding="12,5" VerticalAlignment="Center" Visibility="Collapsed" Click="ViewOrderButton_Click"/>
+                <TextBlock x:Name="UserInfoTextBlock" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                <Button x:Name="LogoutButton" Content="Выйти" Foreground="White" Click="LogoutButton_Click" Background="#70B2AF"
+                        Padding="12,5" VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>
         <Grid Grid.Row="1">
@@ -38,12 +39,13 @@
                 <ColumnDefinition Width="auto"/>
             </Grid.ColumnDefinitions>
             <TextBox Grid.Column="0" x:Name="SearchTextBox" TextChanged="SearchTextBox_TextChanged" Height="32" Padding="6,4"/>
-            <ComboBox Grid.Column="1" x:Name="SortComboBox" SelectionChanged="SortComboBox_SelectionChanged" HorizontalAlignment="Left" Width="180" Margin="12 0 0 0"/>
-            <ComboBox Grid.Column="2" x:Name="FilterComboBox" SelectionChanged="FilterComboBox_SelectionChanged" Width="180" Margin="12 0 0 0"/>
-            <TextBlock Grid.Column="3" x:Name="CountTextBlock" VerticalAlignment="Center" Margin="12 0 0 0"/>
-            <Button Grid.Column="4" x:Name="OrdersButton" Click="OrdersButton_Click" Content="Заказы" Visibility="Collapsed"/>
+            <ComboBox Grid.Column="1" x:Name="SortComboBox" SelectionChanged="SortComboBox_SelectionChanged" HorizontalAlignment="Left" Width="180" Margin="12 0 0 0" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="2" x:Name="FilterComboBox" SelectionChanged="FilterComboBox_SelectionChanged" Width="180" Margin="12 0 0 0" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="3" x:Name="CountTextBlock" VerticalAlignment="Center" Margin="12,0,10,0"/>
+            <Button Grid.Column="4" x:Name="OrdersButton" Click="OrdersButton_Click" Content="Заказы" Padding="12,5" VerticalAlignment="Center" Visibility="Collapsed"/>
         </Grid>
         <ListBox Grid.Row="2" x:Name="ProductsList" HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  MouseDoubleClick="ProductsList_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -67,7 +69,7 @@
                             <Image Grid.Column="0" Width="96" Height="96" Source="{Binding ImagePath}" Stretch="Uniform"/>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="{Binding Category, StringFormat='Категория: {0}'}"/>
-                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding Manufacturer, StringFormat='Производитель: {0}'}"/>
                                 <TextBlock Text="{Binding Consist, StringFormat='Состав: {0}'}" TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding QuantityText, StringFormat='Количество: {0}'}"/>
