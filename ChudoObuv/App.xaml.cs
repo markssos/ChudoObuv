@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using System.IO;
 
 namespace ChudoObuv
 {
@@ -36,10 +37,36 @@ namespace ChudoObuv
                 "\n\nФайл настроек, из которого прочитана строка подключения:\n" +
                 AppDomain.CurrentDomain.SetupInformation.ConfigurationFile +
                 "\n\nСтрока подключения ChudoObuvEntities1:\n" + DescribeConnection() +
+                "\n\nПодробности записаны в файл:\n" + WriteErrorLog(e.Exception) +
                 "\n\nИсправьте имя сервера (data source), имя базы (initial catalog) и способ входа " +
                 "в файле ChudoObuv.exe.config рядом с запускаемым exe.",
                 "Чудо Обувь — Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             e.Handled = true;
+        }
+
+        private static string WriteErrorLog(Exception error)
+        {
+            try
+            {
+                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChudoObuv");
+                Directory.CreateDirectory(dir);
+                var path = Path.Combine(dir, "error.log");
+                var log = new StringBuilder();
+                log.AppendLine("=== " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " ===");
+                log.AppendLine("Config: " + AppDomain.CurrentDomain.SetupInformation.ConfigurationFile);
+                log.AppendLine("Connection: " + DescribeConnection());
+                for (Exception ex = error; ex != null; ex = ex.InnerException)
+                {
+                    log.AppendLine(ex.GetType().FullName + ": " + ex.Message);
+                    if (ex.InnerException == null) log.AppendLine(ex.StackTrace);
+                }
+                File.AppendAllText(path, log.ToString() + Environment.NewLine, Encoding.UTF8);
+                return path;
+            }
+            catch
+            {
+                return "(не удалось сохранить журнал)";
+            }
         }
 
         private static string DescribeConnection()
